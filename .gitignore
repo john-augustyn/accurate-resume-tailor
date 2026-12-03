@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+# Keep real candidate data out of this repo
+candidate/
