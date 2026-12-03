@@ -2,7 +2,7 @@
 
 A reusable [Claude Skill](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview) that turns a job posting into a tailored, submission-ready one-page resume (.docx + PDF), built **only** from the candidate's own verified records.
 
-I built this for my own job search and use it for every application. The version here is anonymized: the workflow is the same one I use, but the personal rules moved into a profile file and every example uses a **fictional candidate** (Riley M. Okafor, Lakeshore State University). None of my own resume data is in this repository.
+Tailoring a resume to each posting takes time, and quick AI rewrites tend to inflate titles or invent numbers. I built this skill to make tailoring fast while keeping every line traceable to a verified record. This public version is anonymized: the workflow is unchanged, but personal rules live in a separate profile file and every example uses a **fictional candidate** (Riley M. Okafor, Lakeshore State University). No real personal data is in this repository.
 
 ## What it does
 
