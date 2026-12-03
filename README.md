@@ -11,9 +11,9 @@ Give Claude a job description (or just a company description) and it:
 1. **Loads the candidate's records** — profile and standing rules, a project library with STAR facts and pre-written bullets, a master resume, and a skills inventory where every skill has a confidence level.
 2. **Analyzes the posting** — required vs. preferred skills, tools, repeated verbs, seniority signals.
 3. **Selects content** — ranks every project by keyword overlap, picks the 3–4 most relevant, and gives the most relevant entries the most bullets.
-4. **Writes the resume** under hard rules: Google XYZ bullets, no repeated action verbs, ATS-safe layout (no tables or columns), dates on right-aligned tab stops, exactly one page.
+4. **Writes the resume** under hard rules: Google XYZ bullets, no repeated action verbs, no hollow clichés (spearheaded, leveraged and the like), ATS-safe layout (no tables or columns), dates on right-aligned tab stops, exactly one page.
 5. **Checks its own work** — renders the PDF, confirms one page and embedded fonts, and runs a content and format checklist.
-6. **Reports back** with a keyword coverage table, honest gaps, alternative phrasings of the lead bullet, and questions for anything missing.
+6. **Reports back** with a keyword coverage table (Covered / Partial / Missing, with the evidence and the action needed for each), a go / no-go call when three or more required items are missing, honest gaps, alternative phrasings of the lead bullet, and questions for anything missing.
 
 ## Design choices that matter
 
@@ -62,13 +62,13 @@ To rebuild the sample PDF: `pip install python-docx`, run `python scripts/build_
 Early versions had a hard time with Palatino Linotype. The font didn't carry through to every part of the document, so the PDF came out in mixed fonts. The first outputs also ran over two pages, which is unacceptable for a standard resume handed to employers. The fix was to make both checks part of the build: apply the font to every run and style, then render the PDF and confirm it is exactly one page with the font embedded. If it runs over, the skill cuts the weakest bullets first. Margins are fixed and never shrunk to make content fit.
 
 **2. "Make it impressive" and "make it true" pull in opposite directions, so honesty has to be a hard rule.**
-A model asked to show impact will reach for bigger verbs and numbers. The skill has firm limits on that. Every number, tool and title must trace to a source record. A missing fact becomes a `[MISSING: ...]` question instead of a guess. "Contributed to" never becomes "led," and a skill marked "To confirm" is never listed, even when the posting asks for it.
+A model asked to show impact will reach for bigger verbs and numbers. The skill has firm limits on that. Every number, tool and title must trace to a source record. A missing fact becomes a `[MISSING: ...]` question instead of a guess, with missing metrics shown in their expected shape, like `[MISSING: +X% / $Y saved]`. A banned list keeps out hollow verbs like spearheaded and leveraged in favor of what was actually done. "Contributed to" never becomes "led," and a skill marked "To confirm" is never listed, even when the posting asks for it.
 
 **3. Separating the workflow from the data is what made it shareable.**
 My original skill had my own details and rules written straight into its instructions, so it couldn't be shared without exposing them. For this version I split it into two layers. `SKILL.md` holds only the workflow and rules that never change. The candidate folder holds everything personal. Anyone can swap in their own folder and get the same process, and the rules can improve without touching anyone's data.
 
 **4. The keyword coverage table turns a writing tool into a fit check.**
-Every run ends with a table showing where each keyword from the posting landed, or "not covered." In the sample, Minitab and ROS show as gaps because they are only "To confirm" in the skills inventory. That makes the fit honest at a glance. When the same gap keeps appearing across postings, it points to a skill worth building or a project record worth updating.
+Every run ends with a table that marks each posting requirement Covered, Partial or Missing, shows the evidence, and names the action needed. If three or more required items are Missing with no truthful way to bridge them, the skill says so up front and recommends focusing on higher-fit roles. In the sample, Minitab and ROS come up Missing because they are only "To confirm" in the skills inventory, but every required item is Covered, so the call is Go. When the same gap keeps showing up across postings, it points to a skill worth building or a project record worth updating.
 
 ## Disclaimer
 

@@ -53,7 +53,7 @@ List the required skills, preferred skills, tools, repeated verbs and seniority 
 ## Step 4: Hard rules (never break)
 
 **Honesty**
-- Never invent a number, tool, result, title or responsibility. If a fact is missing, write `[MISSING: what is needed]` and ask. Educated guesses are allowed only when labeled as guesses in the reply.
+- Never invent a number, tool, result, title or responsibility. If a fact is missing, write `[MISSING: what is needed]` and ask. For a missing metric, show its expected shape, for example `[MISSING: +X% / $Y saved]`. Educated guesses are allowed only when labeled as guesses in the reply.
 - Never upgrade a role. "Contributed to" never becomes "led." Say so explicitly if any wording sits closer to the line than the source.
 - Flag any bullet that wouldn't survive "how exactly did you do that?"
 
@@ -93,6 +93,7 @@ Reverse chronological order within every section. City, ST on every entry (count
 
 - **Form:** Google XYZ: "Accomplished [X] as measured by [Y], by doing [Z]." Result near the front, method after "by."
 - **Wording:** start with a strong action verb; never repeat an action verb on the page; no pronouns and no passive voice; impact, not duties (no "Responsible for," "Helped," "Worked on").
+- **Banned clichés:** never use hollow corporate verbs such as spearheaded, synergized, leveraged or orchestrated, and never inflate a plain duty into buzzwords. Use concrete, domain-accurate verbs that say what was actually done (built, measured, automated, redesigned, traced).
 - **Metrics:** use one in every bullet where one exists. If one is hard to find, ask "How many? How often? How long?" against the source record, then ask the candidate rather than invent one.
 - **Tense:** present for current roles, past for completed ones, never mixed within an entry.
 - **Length:** one line where possible, never more than two. No ending periods.
@@ -109,7 +110,8 @@ Reverse chronological order within every section. City, ST on every entry (count
 
 1. **Files:** `[First]_[Last]_Resume_[Company]_[Role].pdf` for submission, plus the matching .docx for edits.
 2. **In the reply, briefly:**
-   - A keyword coverage table: posting keyword, then where it appears on the resume, or "not covered."
+   - A **keyword coverage table** with four columns: posting keyword or requirement (mark the required ones); status (**Covered**, **Partial** or **Missing**); resume evidence or placement; action needed. Partial means a related but not exact match, such as a different tool in the same family.
+   - **Go / no-go:** if three or more *required* items are Missing with no truthful way to bridge them, say so at the top of the reply and recommend focusing on higher-fit roles. Still build the resume if the candidate asks.
    - Gaps: requirements the candidate can't honestly claim, with the closest project for each.
    - Two to three alternative phrasings of the most important bullet.
    - Any `[MISSING: ...]` items or labeled guesses, as questions (5 at most, highest value first).
@@ -121,6 +123,7 @@ Reverse chronological order within every section. City, ST on every entry (count
 **Content**
 - [ ] Tailored to the posting; a recruiter can see the fit without reading a cover letter
 - [ ] Posting keywords appear in bullets and skills, only where truthful
+- [ ] No banned clichés (spearheaded, synergized, leveraged, orchestrated)
 - [ ] Every number traces to a source record or the candidate's answer; no leftover placeholders
 - [ ] No role inflation; every `profile.md` standing rule and confidentiality limit followed
 - [ ] XYZ form, impact over duties, metrics wherever possible
