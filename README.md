@@ -58,10 +58,17 @@ To rebuild the sample PDF: `pip install python-docx`, run `python scripts/build_
 
 ## What I learned
 
-<!-- Replace these with your own words. Drafted as prompts, not claims. -->
-- [How the first version failed, e.g. inflated wording or invented metrics, and which rule fixed it]
-- [Why separating the workflow from the data mattered once you wanted to share it]
-- [What the keyword coverage table changed about how you apply]
+**1. Formatting failures are the first thing a recruiter sees.**
+Early versions had a hard time with Palatino Linotype. The font didn't carry through to every part of the document, so the PDF came out in mixed fonts. The first outputs also ran over two pages, which is unacceptable for a standard resume handed to employers. The fix was to make both checks part of the build: apply the font to every run and style, then render the PDF and confirm it is exactly one page with the font embedded. If it runs over, the skill cuts the weakest bullets first. Margins are fixed and never shrunk to make content fit.
+
+**2. "Make it impressive" and "make it true" pull in opposite directions, so honesty has to be a hard rule.**
+A model asked to show impact will reach for bigger verbs and numbers. The skill has firm limits on that. Every number, tool and title must trace to a source record. A missing fact becomes a `[MISSING: ...]` question instead of a guess. "Contributed to" never becomes "led," and a skill marked "To confirm" is never listed, even when the posting asks for it.
+
+**3. Separating the workflow from the data is what made it shareable.**
+My original skill had my own details and rules written straight into its instructions, so it couldn't be shared without exposing them. For this version I split it into two layers. `SKILL.md` holds only the workflow and rules that never change. The candidate folder holds everything personal. Anyone can swap in their own folder and get the same process, and the rules can improve without touching anyone's data.
+
+**4. The keyword coverage table turns a writing tool into a fit check.**
+Every run ends with a table showing where each keyword from the posting landed, or "not covered." In the sample, Minitab and ROS show as gaps because they are only "To confirm" in the skills inventory. That makes the fit honest at a glance. When the same gap keeps appearing across postings, it points to a skill worth building or a project record worth updating.
 
 ## Disclaimer
 
